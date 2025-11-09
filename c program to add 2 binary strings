@@ -1,0 +1,59 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+void addBinaryStrings(const char *a, const char *b, char *sum) {
+    int len_a = strlen(a);
+    int len_b = strlen(b);
+    int max_len = (len_a > len_b) ? len_a : len_b;
+  int i = len_a - 1; // Pointer for string a
+    int j = len_b - 1; // Pointer for string b
+    int k = max_len;   // Pointer for result string sum, starting one position past the max length
+    sum[k + 1] = '\0'; // Null-terminate the string initially
+     int carry = 0;
+    int digit_a, digit_b, current_sum
+    while (i >= 0 || j >= 0 || carry) {
+        digit_a = (i >= 0) ? a[i] - '0' : 0;
+        digit_b = (j >= 0) ? b[j] - '0' : 0;
+        current_sum = digit_a + digit_b + carry;
+        sum[k] = (current_sum % 2) + '0';
+        carry = current_sum / 2;
+        i--;
+        j--;
+        k--;
+    }
+     if (shift_amount > 0) {
+        memmove(sum, sum + shift_amount, max_len + 1 - shift_amount);
+        sum[max_len + 1 - shift_amount] = '\0'; // Re-terminate
+    }
+}
+int main() {
+    const char *bin1 = "1011"; 
+    const char *bin2 = "101";  
+    int max_len = (strlen(bin1) > strlen(bin2) ? strlen(bin1) : strlen(bin2));
+    char *result = (char *)malloc(max_len + 2); // Allocate memory for the sum
+
+    if (result == NULL) {
+        perror("Failed to allocate memory");
+        return 1;
+    }
+  addBinaryStrings(bin1, bin2, result);
+  printf("Binary String 1: %s\n", bin1);
+    printf("Binary String 2: %s\n", bin2);
+    printf("Sum: %s\n", result); // Expected: 10000 (Decimal 16)
+    const char *bin3 = "111"; 
+    const char *bin4 = "1";   
+      max_len = (strlen(bin3) > strlen(bin4) ? strlen(bin3) : strlen(bin4));
+    char *result2 = (char *)malloc(max_len + 2);
+     if (result2 == NULL) {
+        free(result);
+        perror("Failed to allocate memory");
+        return 1;
+    }
+      addBinaryStrings(bin3, bin4, result2);
+   printf("\nBinary String 3: %s\n", bin3);
+    printf("Binary String 4: %s\n", bin4);
+    printf("Sum: %s\n", result2); // Expected: 1000 (Decimal 8)
+    free(result);
+    free(result2);
+      return 0;
+}
